@@ -356,3 +356,77 @@ textarea.floating-input:not(:placeholder-shown) ~ .floating-label {
   .reveal { opacity: 1; transform: none; }
   .marquee-track { animation: none; }
 }
+
+/* ---- Multi-step booking: step indicator ---- */
+.form-step-dot { display: flex; align-items: center; gap: 0.55rem; color: #9aa7bd; transition: color 0.3s ease; }
+.form-step-dot .dot-num {
+  width: 2rem; height: 2rem; flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 241, 231, 0.18);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.form-step-dot .dot-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 479px) { .form-step-dot .dot-label { display: none; } }
+.form-step-dot.active { color: var(--pearl); }
+.form-step-dot.active .dot-num { background: var(--gold); border-color: var(--gold); color: #0a0e1a; box-shadow: 0 6px 18px rgba(var(--gold-rgb), 0.4); }
+.form-step-dot.done { color: var(--gold-light); }
+.form-step-dot.done .dot-num { background: rgba(var(--gold-rgb), 0.16); border-color: var(--gold); color: var(--gold-light); }
+.form-step-line { flex: 1; height: 1px; background: rgba(246, 241, 231, 0.12); transition: background 0.4s ease; }
+.form-step-line.active { background: linear-gradient(90deg, var(--gold), rgba(var(--gold-rgb), 0.35)); }
+
+@keyframes stepIn {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.form-step { animation: stepIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ---- Time slot picker ---- */
+.slot-btn {
+  padding: 0.7rem 0.4rem;
+  border-radius: 12px;
+  border: 1px solid rgba(246, 241, 231, 0.14);
+  background: rgba(246, 241, 231, 0.03);
+  font-size: 0.88rem; font-weight: 600;
+  color: var(--pearl);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.slot-btn:hover:not(:disabled) { border-color: rgba(var(--gold-rgb), 0.65); color: var(--gold-light); transform: translateY(-1px); }
+.slot-btn.selected { background: var(--gold); border-color: var(--gold); color: #0a0e1a; box-shadow: 0 8px 22px rgba(var(--gold-rgb), 0.35); }
+.slot-btn:disabled { opacity: 0.3; text-decoration: line-through; cursor: not-allowed; }
+
+/* ---- Quiz options ---- */
+.quiz-option {
+  display: flex; align-items: center; gap: 1rem;
+  width: 100%; text-align: left;
+  padding: 1.1rem 1.25rem;
+  border-radius: 18px;
+  border: 1px solid rgba(246, 241, 231, 0.11);
+  background: rgba(246, 241, 231, 0.03);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.quiz-option:hover { border-color: rgba(var(--gold-rgb), 0.55); transform: translateY(-2px); }
+.quiz-option.selected { border-color: var(--gold); background: rgba(var(--gold-rgb), 0.13); box-shadow: 0 10px 28px rgba(var(--gold-rgb), 0.18); }
+.quiz-option .quiz-icon {
+  width: 2.75rem; height: 2.75rem; flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--gold-rgb), 0.4);
+  background: rgba(var(--gold-rgb), 0.09);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 1.05rem;
+  transition: all 0.3s ease;
+}
+.quiz-option.selected .quiz-icon { background: var(--gold); color: #0a0e1a; }
+
+/* ---- FAQ accordion ---- */
+.faq-panel { height: 0; overflow: hidden; transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.faq-chevron { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.faq-item.open .faq-chevron { transform: rotate(180deg); }
+.faq-item.open { border-color: rgba(var(--gold-rgb), 0.4); }
+
+/* ---- Mobile sticky CTA bar ---- */
+.mobile-cta { padding-bottom: env(safe-area-inset-bottom); }

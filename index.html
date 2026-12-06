@@ -34,7 +34,44 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css">  <!-- Données structurées (SEO local) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "PureSmile Dental Studio",
+    "image": "assets/hero-smile.jpg",
+    "telephone": "+213 555 123 456",
+    "email": "hello@puresmile.dz",
+    "priceRange": "€€",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "12 Rue des Fleurs",
+      "addressLocality": "Alger",
+      "addressCountry": "DZ"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "16:00" }
+    ],
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "620" },
+    "medicalSpecialty": "Dentistry"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "La première consultation est-elle vraiment gratuite ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. La consultation d'évaluation est offerte et sans engagement : examen complet, écoute de vos besoins et devis écrit détaillé, en toute transparence." } },
+      { "@type": "Question", "name": "Les soins sont-ils douloureux ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Nos protocoles sont pensés pour le zéro douleur : anesthésie douce, techniques laser indolores et ambiance apaisante digne d'un spa." } },
+      { "@type": "Question", "name": "Combien de temps faut-il pour un implant dentaire ?", "acceptedAnswer": { "@type": "Answer", "text": "Le traitement complet prend généralement 3 à 4 mois : bilan 3D, pose de l'implant, période de cicatrisation et pose de la couronne définitive." } },
+      { "@type": "Question", "name": "Proposez-vous le paiement en plusieurs fois ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, paiement fractionné en 3 fois sans frais disponible, avec un devis écrit remis avant tout traitement." } },
+      { "@type": "Question", "name": "L'orthodontie invisible fonctionne-t-elle à tout âge ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, pour adolescents et adultes. Une simulation 3D vous permet de visualiser le résultat avant le début du traitement." } },
+      { "@type": "Question", "name": "Comment fonctionne la garantie 5 ans ?", "acceptedAnswer": { "@type": "Answer", "text": "Nos restaurations (implants, couronnes, facettes) sont garanties 5 ans, incluant les contrôles de suivi réguliers au cabinet." } }
+    ]
+  }
+  </script>
 </head>
 
 <body class="bg-ink text-pearl font-body antialiased selection:bg-gold selection:text-navy-dark">
@@ -84,10 +121,12 @@
       </a>
 
       <!-- Desktop links -->
-      <nav class="hidden md:flex items-center gap-9 text-[13px] font-medium tracking-[0.12em] uppercase" aria-label="Navigation principale">
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-[12px] xl:text-[13px] font-medium tracking-[0.12em] uppercase" aria-label="Navigation principale">
         <a href="#services" class="nav-link text-pearl/75 hover:text-pearl transition-colors">Services</a>
         <a href="#galerie" class="nav-link text-pearl/75 hover:text-pearl transition-colors">Galerie</a>
         <a href="#medecins" class="nav-link text-pearl/75 hover:text-pearl transition-colors">Médecins</a>
+        <a href="#tarifs" class="nav-link text-pearl/75 hover:text-pearl transition-colors">Tarifs</a>
+        <a href="#faq" class="nav-link text-pearl/75 hover:text-pearl transition-colors">FAQ</a>
         <a href="#temoignages" class="nav-link text-pearl/75 hover:text-pearl transition-colors">Témoignages</a>
         <a href="#reservation" class="btn-shine inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-navy-dark px-6 py-3 rounded-full normal-case tracking-normal text-sm font-bold transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_10px_35px_rgba(200,164,93,0.4)]">
           Prendre RDV <i class="fa-solid fa-arrow-right text-xs relative z-[2]" aria-hidden="true"></i>
@@ -95,7 +134,7 @@
       </nav>
 
       <!-- Mobile hamburger -->
-      <button id="menu-btn" class="block md:hidden focus:outline-none z-50 text-pearl hover:text-gold transition-colors p-2" aria-label="Menu principal" aria-expanded="false" aria-controls="mobile-menu">
+      <button id="menu-btn" class="block lg:hidden focus:outline-none z-50 text-pearl hover:text-gold transition-colors p-2" aria-label="Menu principal" aria-expanded="false" aria-controls="mobile-menu">
         <i class="fa-solid fa-bars text-xl" id="menu-icon" aria-hidden="true"></i>
       </button>
     </div>
@@ -105,6 +144,8 @@
       <a href="#services" class="text-pearl/85 hover:text-gold py-3 border-b border-pearl/5 transition-colors font-display text-2xl">Services</a>
       <a href="#galerie" class="text-pearl/85 hover:text-gold py-3 border-b border-pearl/5 transition-colors font-display text-2xl">Galerie</a>
       <a href="#medecins" class="text-pearl/85 hover:text-gold py-3 border-b border-pearl/5 transition-colors font-display text-2xl">Médecins</a>
+      <a href="#tarifs" class="text-pearl/85 hover:text-gold py-3 border-b border-pearl/5 transition-colors font-display text-2xl">Tarifs</a>
+      <a href="#faq" class="text-pearl/85 hover:text-gold py-3 border-b border-pearl/5 transition-colors font-display text-2xl">FAQ</a>
       <a href="#temoignages" class="text-pearl/85 hover:text-gold py-3 border-b border-pearl/5 transition-colors font-display text-2xl">Témoignages</a>
       <a href="#reservation" class="bg-gold text-navy-dark py-3.5 rounded-full font-bold mt-5 shadow-lg shadow-gold/25 text-base">Prendre RDV</a>
       <a href="tel:+213555123456" class="text-mist text-sm mt-4 flex items-center justify-center gap-2 py-2">
@@ -497,6 +538,119 @@
   </section>
 
 
+  <!-- ==================== QUIZ : TROUVER MON TRAITEMENT ==================== -->
+  <section id="quiz" class="py-24 md:py-32 relative overflow-hidden">
+    <div class="absolute top-10 left-[8%] w-[420px] h-[420px] rounded-full bg-gold/[0.05] blur-[120px] pointer-events-none" aria-hidden="true"></div>
+    <span class="watermark absolute bottom-4 right-0 font-display italic font-semibold text-[11vw] leading-none pointer-events-none hidden lg:block" aria-hidden="true">diagnostic</span>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-8 relative">
+      <div class="text-center mb-14 reveal">
+        <p class="flex items-center justify-center gap-4 text-gold text-[11px] md:text-xs font-semibold tracking-[0.35em] uppercase">
+          <span class="w-10 h-px bg-gold/70" aria-hidden="true"></span> Diagnostic Sourire <span class="w-10 h-px bg-gold/70" aria-hidden="true"></span>
+        </p>
+        <h2 class="text-4xl md:text-6xl font-display text-pearl font-medium mt-5">Trouvez votre traitement <span class="gold-text italic font-semibold">idéal</span></h2>
+        <p class="text-mist max-w-xl mx-auto mt-6 font-light leading-relaxed">Répondez à 3 questions — nous vous recommandons le soin le mieux adapté à votre sourire, votre priorité et votre rythme.</p>
+      </div>
+
+      <div id="quiz-card" class="reveal relative max-w-3xl mx-auto bg-navy-card/[0.6] backdrop-blur-md border border-gold/20 shadow-[0_35px_90px_rgba(0,0,0,0.5)] rounded-[28px] p-7 md:p-12 overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-gold to-transparent" aria-hidden="true"></div>
+
+        <!-- Questions -->
+        <div id="quiz-body">
+          <p id="quiz-step-label" class="text-[11px] tracking-[0.3em] uppercase text-gold font-semibold mb-3">Étape 1 sur 3</p>
+          <div class="h-1 rounded-full bg-pearl/[0.08] overflow-hidden mb-9" role="progressbar" aria-label="Progression du diagnostic" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="quiz-progressbar">
+            <div id="quiz-progress" class="h-full bg-gradient-to-r from-gold-deep via-gold to-gold-light rounded-full transition-all duration-500" style="width:33%"></div>
+          </div>
+          <h3 id="quiz-question" class="font-display text-[28px] md:text-4xl font-semibold text-pearl mb-8 text-center leading-tight"></h3>
+          <div id="quiz-options" class="grid sm:grid-cols-2 gap-3.5"></div>
+          <div class="mt-9">
+            <button id="quiz-back" type="button" class="hidden inline-flex items-center gap-2 text-mist hover:text-gold-light font-semibold text-sm transition-colors cursor-pointer">
+              <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Retour
+            </button>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div id="quiz-result" class="hidden text-center">
+          <span class="success-check w-[72px] h-[72px] mx-auto rounded-full bg-gold/10 border border-gold flex items-center justify-center text-gold text-3xl shadow-[0_0_35px_rgba(200,164,93,0.3)]" aria-hidden="true">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </span>
+          <p class="text-gold text-[11px] tracking-[0.35em] uppercase font-semibold mt-7 mb-3">Votre traitement recommandé</p>
+          <h3 id="quiz-result-title" class="font-display text-4xl md:text-[42px] font-semibold text-pearl leading-tight mb-4"></h3>
+          <p id="quiz-result-desc" class="text-mist font-light leading-relaxed max-w-xl mx-auto mb-6"></p>
+          <div class="flex flex-wrap justify-center gap-2.5 mb-6">
+            <span class="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-2 rounded-full bg-gold/10 border border-gold/30 text-gold-light"><i class="fa-solid fa-tag" aria-hidden="true"></i><span id="quiz-result-price"></span></span>
+            <span class="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-2 rounded-full bg-pearl/[0.05] border border-pearl/12 text-pearl/75"><i class="fa-regular fa-clock" aria-hidden="true"></i><span id="quiz-result-duration"></span></span>
+          </div>
+          <p id="quiz-result-note" class="font-display italic text-xl text-gold-light leading-relaxed max-w-lg mx-auto mb-9"></p>
+          <div class="flex flex-col sm:flex-row justify-center gap-3.5">
+            <button id="quiz-book" type="button" class="btn-shine inline-flex items-center justify-center gap-3 bg-gold hover:bg-gold-light text-navy-dark font-bold px-8 py-4 rounded-full text-[15px] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_14px_40px_rgba(200,164,93,0.4)] cursor-pointer">
+              <span class="relative z-[2]">Réserver pour ce soin</span> <i class="fa-solid fa-arrow-right relative z-[2]" aria-hidden="true"></i>
+            </button>
+            <button id="quiz-details" type="button" class="inline-flex items-center justify-center gap-2 border border-pearl/20 hover:border-gold/60 text-pearl hover:text-gold-light font-semibold px-8 py-4 rounded-full text-[15px] transition-all duration-300 cursor-pointer">
+              Voir le détail du soin
+            </button>
+          </div>
+          <button id="quiz-restart" type="button" class="mt-7 text-sm text-mist hover:text-gold-light underline underline-offset-4 decoration-pearl/30 hover:decoration-gold transition-colors cursor-pointer">Refaire le diagnostic</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== PARCOURS PATIENT ==================== -->
+  <section id="parcours" class="py-20 md:py-28 relative overflow-hidden bg-navy-light/40 border-y border-pearl/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 relative">
+      <div class="text-center reveal">
+        <p class="flex items-center justify-center gap-4 text-gold text-[11px] md:text-xs font-semibold tracking-[0.35em] uppercase">
+          <span class="w-10 h-px bg-gold/70" aria-hidden="true"></span> Votre Parcours <span class="w-10 h-px bg-gold/70" aria-hidden="true"></span>
+        </p>
+        <h2 class="text-4xl md:text-5xl font-display text-pearl font-medium mt-5">De la première visite au <span class="gold-text italic font-semibold">sourire parfait</span></h2>
+      </div>
+
+      <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mt-16">
+        <div class="hidden lg:block absolute top-8 left-[13%] right-[13%] border-t border-dashed border-gold/25" aria-hidden="true"></div>
+
+        <article class="relative text-center reveal px-2">
+          <div class="relative w-16 h-16 mx-auto rounded-full bg-navy-card border border-gold/40 flex items-center justify-center text-gold text-xl shadow-[0_10px_30px_rgba(0,0,0,0.4)]">
+            <i class="fa-regular fa-comments" aria-hidden="true"></i>
+            <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-gold text-navy-dark text-xs font-extrabold flex items-center justify-center" aria-hidden="true">1</span>
+          </div>
+          <h3 class="font-display text-2xl font-semibold text-pearl mt-7 mb-2.5">Consultation privée offerte</h3>
+          <p class="text-mist text-sm font-light leading-relaxed max-w-[260px] mx-auto">Écoute attentive, examen complet et bilan radiographique si nécessaire — sans aucun engagement.</p>
+        </article>
+
+        <article class="relative text-center reveal px-2">
+          <div class="relative w-16 h-16 mx-auto rounded-full bg-navy-card border border-gold/40 flex items-center justify-center text-gold text-xl shadow-[0_10px_30px_rgba(0,0,0,0.4)]">
+            <i class="fa-solid fa-cube" aria-hidden="true"></i>
+            <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-gold text-navy-dark text-xs font-extrabold flex items-center justify-center" aria-hidden="true">2</span>
+          </div>
+          <h3 class="font-display text-2xl font-semibold text-pearl mt-7 mb-2.5">Plan de traitement 3D</h3>
+          <p class="text-mist text-sm font-light leading-relaxed max-w-[260px] mx-auto">Visualisez votre futur sourire en 3D et recevez un devis écrit détaillé, en toute transparence.</p>
+        </article>
+
+        <article class="relative text-center reveal px-2">
+          <div class="relative w-16 h-16 mx-auto rounded-full bg-navy-card border border-gold/40 flex items-center justify-center text-gold text-xl shadow-[0_10px_30px_rgba(0,0,0,0.4)]">
+            <i class="fa-solid fa-tooth" aria-hidden="true"></i>
+            <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-gold text-navy-dark text-xs font-extrabold flex items-center justify-center" aria-hidden="true">3</span>
+          </div>
+          <h3 class="font-display text-2xl font-semibold text-pearl mt-7 mb-2.5">Traitement sur mesure</h3>
+          <p class="text-mist text-sm font-light leading-relaxed max-w-[260px] mx-auto">Des soins doux et précis, dans un confort absolu digne d'un spa — zéro douleur, promis.</p>
+        </article>
+
+        <article class="relative text-center reveal px-2">
+          <div class="relative w-16 h-16 mx-auto rounded-full bg-navy-card border border-gold/40 flex items-center justify-center text-gold text-xl shadow-[0_10px_30px_rgba(0,0,0,0.4)]">
+            <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
+            <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-gold text-navy-dark text-xs font-extrabold flex items-center justify-center" aria-hidden="true">4</span>
+          </div>
+          <h3 class="font-display text-2xl font-semibold text-pearl mt-7 mb-2.5">Suivi & garantie 5 ans</h3>
+          <p class="text-mist text-sm font-light leading-relaxed max-w-[260px] mx-auto">Contrôles réguliers inclus et restaurations garanties 5 ans, pour un sourire durable.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
   <!-- ==================== 6. GALLERY BEFORE/AFTER ==================== -->
   <section id="galerie" class="py-24 md:py-32 relative overflow-hidden">
     <div class="absolute top-1/3 right-1/4 w-[420px] h-[420px] rounded-full bg-gold/[0.04] blur-[110px] pointer-events-none" aria-hidden="true"></div>
@@ -652,6 +806,9 @@
               « Chaque sourire que nous restaurons est une œuvre d'art unique, mêlant précision médicale et harmonie naturelle. »
             </p>
             <p class="text-[11px] tracking-[0.18em] uppercase text-pearl/45 mt-5">CES Paris · 14 ans d'expérience</p>
+            <button onclick="openDoctorModal('leila')" class="mt-6 inline-flex items-center gap-2 text-gold-light text-sm font-semibold border border-gold/35 hover:bg-gold hover:text-navy-dark rounded-full px-5 py-2.5 transition-all duration-300 cursor-pointer">
+              <i class="fa-regular fa-id-card" aria-hidden="true"></i> Voir le profil
+            </button>
           </div>
         </article>
 
@@ -670,6 +827,9 @@
               « Redessiner l'alignement de vos dents, c'est révéler la force et l'éclat de votre personnalité en toute confiance. »
             </p>
             <p class="text-[11px] tracking-[0.18em] uppercase text-pearl/45 mt-5">Adulte & adolescent · 11 ans d'expérience</p>
+            <button onclick="openDoctorModal('karim')" class="mt-6 inline-flex items-center gap-2 text-gold-light text-sm font-semibold border border-gold/35 hover:bg-gold hover:text-navy-dark rounded-full px-5 py-2.5 transition-all duration-300 cursor-pointer">
+              <i class="fa-regular fa-id-card" aria-hidden="true"></i> Voir le profil
+            </button>
           </div>
         </article>
 
@@ -688,9 +848,143 @@
               « Remplacer une dent manquante n'est pas seulement esthétique ; c'est redonner vie à vos expressions et à votre confort. »
             </p>
             <p class="text-[11px] tracking-[0.18em] uppercase text-pearl/45 mt-5">Chirurgie guidée 3D · 9 ans d'expérience</p>
+            <button onclick="openDoctorModal('sara')" class="mt-6 inline-flex items-center gap-2 text-gold-light text-sm font-semibold border border-gold/35 hover:bg-gold hover:text-navy-dark rounded-full px-5 py-2.5 transition-all duration-300 cursor-pointer">
+              <i class="fa-regular fa-id-card" aria-hidden="true"></i> Voir le profil
+            </button>
           </div>
         </article>
 
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== TARIFS ==================== -->
+  <section id="tarifs" class="py-24 md:py-32 relative overflow-hidden">
+    <div class="absolute bottom-0 left-[10%] w-[440px] h-[440px] rounded-full bg-gold/[0.04] blur-[120px] pointer-events-none" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-8 relative grid grid-cols-1 lg:grid-cols-12 gap-14">
+      <!-- Left copy -->
+      <div class="lg:col-span-5 reveal">
+        <p class="flex items-center gap-4 text-gold text-[11px] md:text-xs font-semibold tracking-[0.35em] uppercase mb-6">
+          <span class="w-10 h-px bg-gold/70" aria-hidden="true"></span> Tarifs Transparents
+        </p>
+        <h2 class="text-4xl md:text-[52px] leading-[1.1] font-display font-medium text-pearl mb-6">
+          Des prix clairs,<br><span class="gold-text italic font-semibold">sans surprise</span>
+        </h2>
+        <p class="text-mist font-light leading-relaxed mb-9 max-w-md">
+          Chez PureSmile, le tarif annoncé est le tarif payé. Vous recevez un devis écrit et détaillé avant le moindre soin — et la première consultation d'évaluation est offerte.
+        </p>
+        <ul class="space-y-4 mb-10">
+          <li class="flex items-center gap-3.5 text-pearl/85">
+            <span class="w-8 h-8 rounded-full bg-gold/12 border border-gold/35 flex items-center justify-center text-gold text-xs shrink-0"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+            <span class="font-light">Devis écrit gratuit avant tout traitement</span>
+          </li>
+          <li class="flex items-center gap-3.5 text-pearl/85">
+            <span class="w-8 h-8 rounded-full bg-gold/12 border border-gold/35 flex items-center justify-center text-gold text-xs shrink-0"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+            <span class="font-light">Paiement fractionné en <strong class="font-semibold text-gold-light">3 fois sans frais</strong></span>
+          </li>
+          <li class="flex items-center gap-3.5 text-pearl/85">
+            <span class="w-8 h-8 rounded-full bg-gold/12 border border-gold/35 flex items-center justify-center text-gold text-xs shrink-0"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+            <span class="font-light">Garantie 5 ans sur implants, couronnes & facettes</span>
+          </li>
+          <li class="flex items-center gap-3.5 text-pearl/85">
+            <span class="w-8 h-8 rounded-full bg-gold/12 border border-gold/35 flex items-center justify-center text-gold text-xs shrink-0"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+            <span class="font-light">Aucun frais caché, jamais</span>
+          </li>
+        </ul>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-wide px-3.5 py-2 rounded-full border border-gold/30 bg-gold/[0.07] text-gold-light"><i class="fa-solid fa-award" aria-hidden="true"></i> Invisalign® Provider</span>
+          <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-wide px-3.5 py-2 rounded-full border border-gold/30 bg-gold/[0.07] text-gold-light"><i class="fa-solid fa-certificate" aria-hidden="true"></i> Titane suisse certifié</span>
+          <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-wide px-3.5 py-2 rounded-full border border-gold/30 bg-gold/[0.07] text-gold-light"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Stérilisation aux normes</span>
+        </div>
+      </div>
+
+      <!-- Right price list -->
+      <div class="lg:col-span-7 reveal" style="--d:.12s">
+        <div class="bg-navy-card/[0.6] backdrop-blur-md border border-gold/20 rounded-[26px] p-3 md:p-4 shadow-[0_35px_90px_rgba(0,0,0,0.45)]">
+          <div class="divide-y divide-pearl/[0.06]">
+
+            <button onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})" class="w-full flex items-center justify-between gap-4 px-4 md:px-6 py-5 text-left rounded-2xl hover:bg-gold/[0.06] transition-colors duration-300 cursor-pointer group">
+              <span>
+                <span class="block font-display text-[22px] font-semibold text-pearl group-hover:text-gold-light transition-colors">Consultation d'évaluation</span>
+                <span class="block text-sm text-mist font-light mt-0.5">Examen complet · écoute · devis personnalisé</span>
+              </span>
+              <span class="flex items-center gap-3 shrink-0">
+                <span class="font-display text-2xl md:text-[26px] font-bold gold-text">Offerte</span>
+                <i class="fa-solid fa-arrow-right text-gold opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <button onclick="openServiceModal('blanchiment')" class="w-full flex items-center justify-between gap-4 px-4 md:px-6 py-5 text-left rounded-2xl hover:bg-gold/[0.06] transition-colors duration-300 cursor-pointer group">
+              <span>
+                <span class="block font-display text-[22px] font-semibold text-pearl group-hover:text-gold-light transition-colors">Blanchiment Signature</span>
+                <span class="block text-sm text-mist font-light mt-0.5">LED haute intensité · 1 séance de 60 min</span>
+              </span>
+              <span class="flex items-center gap-3 shrink-0 text-right">
+                <span><span class="block font-display text-2xl md:text-[26px] font-bold gold-text">dès 30 000 DA</span><span class="block text-[11px] text-mist">par séance</span></span>
+                <i class="fa-solid fa-arrow-right text-gold opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <button onclick="openServiceModal('facettes')" class="w-full flex items-center justify-between gap-4 px-4 md:px-6 py-5 text-left rounded-2xl hover:bg-gold/[0.06] transition-colors duration-300 cursor-pointer group">
+              <span>
+                <span class="block font-display text-[22px] font-semibold text-pearl group-hover:text-gold-light transition-colors">Facettes Céramiques E.max®</span>
+                <span class="block text-sm text-mist font-light mt-0.5">Empreinte 3D numérique · 2 séances</span>
+              </span>
+              <span class="flex items-center gap-3 shrink-0 text-right">
+                <span><span class="block font-display text-2xl md:text-[26px] font-bold gold-text">dès 45 000 DA</span><span class="block text-[11px] text-mist">par dent</span></span>
+                <i class="fa-solid fa-arrow-right text-gold opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <button onclick="openServiceModal('implants')" class="w-full flex items-center justify-between gap-4 px-4 md:px-6 py-5 text-left rounded-2xl hover:bg-gold/[0.06] transition-colors duration-300 cursor-pointer group">
+              <span>
+                <span class="block font-display text-[22px] font-semibold text-pearl group-hover:text-gold-light transition-colors">Implant + Couronne Premium</span>
+                <span class="block text-sm text-mist font-light mt-0.5">Titane suisse · chirurgie guidée 3D</span>
+              </span>
+              <span class="flex items-center gap-3 shrink-0 text-right">
+                <span><span class="block font-display text-2xl md:text-[26px] font-bold gold-text">dès 120 000 DA</span><span class="block text-[11px] text-mist">par implant</span></span>
+                <i class="fa-solid fa-arrow-right text-gold opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <button onclick="openServiceModal('orthodontie')" class="w-full flex items-center justify-between gap-4 px-4 md:px-6 py-5 text-left rounded-2xl hover:bg-gold/[0.06] transition-colors duration-300 cursor-pointer group">
+              <span>
+                <span class="block font-display text-[22px] font-semibold text-pearl group-hover:text-gold-light transition-colors">Orthodontie Invisible</span>
+                <span class="block text-sm text-mist font-light mt-0.5">Gouttières sur mesure · simulation 3D incluse</span>
+              </span>
+              <span class="flex items-center gap-3 shrink-0 text-right">
+                <span><span class="block font-display text-2xl md:text-[26px] font-bold gold-text">dès 180 000 DA</span><span class="block text-[11px] text-mist">traitement complet</span></span>
+                <i class="fa-solid fa-arrow-right text-gold opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <button onclick="openServiceModal('gencives')" class="w-full flex items-center justify-between gap-4 px-4 md:px-6 py-5 text-left rounded-2xl hover:bg-gold/[0.06] transition-colors duration-300 cursor-pointer group">
+              <span>
+                <span class="block font-display text-[22px] font-semibold text-pearl group-hover:text-gold-light transition-colors">Parodontologie au Laser</span>
+                <span class="block text-sm text-mist font-light mt-0.5">Bilan complet · désinfection indolore</span>
+              </span>
+              <span class="flex items-center gap-3 shrink-0 text-right">
+                <span><span class="block font-display text-2xl md:text-[26px] font-bold gold-text">dès 15 000 DA</span><span class="block text-[11px] text-mist">par séance</span></span>
+                <i class="fa-solid fa-arrow-right text-gold opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <button onclick="openServiceModal('pediatrique')" class="w-full flex items-center justify-between gap-4 px-4 md:px-6 py-5 text-left rounded-2xl hover:bg-gold/[0.06] transition-colors duration-300 cursor-pointer group">
+              <span>
+                <span class="block font-display text-[22px] font-semibold text-pearl group-hover:text-gold-light transition-colors">Dentisterie Pédiatrique</span>
+                <span class="block text-sm text-mist font-light mt-0.5">Approche douce · dès 3 ans</span>
+              </span>
+              <span class="flex items-center gap-3 shrink-0 text-right">
+                <span><span class="block font-display text-2xl md:text-[26px] font-bold gold-text">dès 8 000 DA</span><span class="block text-[11px] text-mist">par visite</span></span>
+                <i class="fa-solid fa-arrow-right text-gold opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" aria-hidden="true"></i>
+              </span>
+            </button>
+
+          </div>
+        </div>
+        <p class="text-center text-xs text-mist/80 font-light mt-5">Tarifs indicatifs « à partir de » — votre devis personnalisé et gratuit est remis après examen, avant tout engagement.</p>
       </div>
     </div>
   </section>
@@ -796,6 +1090,102 @@
   </section>
 
 
+  <!-- ==================== FAQ ==================== -->
+  <section id="faq" class="py-24 md:py-32 relative overflow-hidden bg-navy-light/40 border-y border-pearl/[0.06]">
+    <div class="absolute top-0 right-[15%] w-[400px] h-[400px] rounded-full bg-gold/[0.04] blur-[120px] pointer-events-none" aria-hidden="true"></div>
+
+    <div class="max-w-3xl mx-auto px-4 md:px-8 relative">
+      <div class="text-center mb-14 reveal">
+        <p class="flex items-center justify-center gap-4 text-gold text-[11px] md:text-xs font-semibold tracking-[0.35em] uppercase">
+          <span class="w-10 h-px bg-gold/70" aria-hidden="true"></span> Questions Fréquentes <span class="w-10 h-px bg-gold/70" aria-hidden="true"></span>
+        </p>
+        <h2 class="text-4xl md:text-6xl font-display text-pearl font-medium mt-5">Tout ce que vous <span class="gold-text italic font-semibold">hésitez</span> à demander</h2>
+      </div>
+
+      <div class="space-y-4 reveal">
+
+        <div class="faq-item bg-navy-card/[0.55] border border-pearl/[0.09] rounded-2xl overflow-hidden transition-colors duration-300">
+          <h3>
+            <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 md:px-8 py-6 cursor-pointer" aria-expanded="false">
+              <span class="font-display text-xl md:text-2xl font-semibold text-pearl">La première consultation est-elle vraiment gratuite ?</span>
+              <span class="faq-chevron shrink-0 w-9 h-9 rounded-full border border-gold/35 text-gold flex items-center justify-center" aria-hidden="true"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+            </button>
+          </h3>
+          <div class="faq-panel">
+            <p class="px-6 md:px-8 pb-7 text-mist font-light leading-relaxed">Oui, entièrement. La consultation d'évaluation (environ 30 minutes) comprend un examen complet, l'écoute de vos besoins et la remise d'un devis écrit détaillé — sans aucun engagement de votre part.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-navy-card/[0.55] border border-pearl/[0.09] rounded-2xl overflow-hidden transition-colors duration-300">
+          <h3>
+            <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 md:px-8 py-6 cursor-pointer" aria-expanded="false">
+              <span class="font-display text-xl md:text-2xl font-semibold text-pearl">Les soins sont-ils douloureux ?</span>
+              <span class="faq-chevron shrink-0 w-9 h-9 rounded-full border border-gold/35 text-gold flex items-center justify-center" aria-hidden="true"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+            </button>
+          </h3>
+          <div class="faq-panel">
+            <p class="px-6 md:px-8 pb-7 text-mist font-light leading-relaxed">Non. Nos protocoles sont pensés pour le zéro douleur : anesthésie douce et progressive, laser médical indolore, et une ambiance apaisante digne d'un spa. Si vous êtes particulièrement anxieux, signalez-le-nous : nous adaptons chaque geste à votre confort.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-navy-card/[0.55] border border-pearl/[0.09] rounded-2xl overflow-hidden transition-colors duration-300">
+          <h3>
+            <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 md:px-8 py-6 cursor-pointer" aria-expanded="false">
+              <span class="font-display text-xl md:text-2xl font-semibold text-pearl">Combien de temps faut-il pour un implant dentaire ?</span>
+              <span class="faq-chevron shrink-0 w-9 h-9 rounded-full border border-gold/35 text-gold flex items-center justify-center" aria-hidden="true"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+            </button>
+          </h3>
+          <div class="faq-panel">
+            <p class="px-6 md:px-8 pb-7 text-mist font-light leading-relaxed">Le traitement complet prend généralement 3 à 4 mois : bilan 3D et planification, pose de l'implant en titane suisse, période de cicatrisation (ostéointégration), puis pose de la couronne définitive sur mesure. Votre praticien vous remet un calendrier précis dès la première visite.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-navy-card/[0.55] border border-pearl/[0.09] rounded-2xl overflow-hidden transition-colors duration-300">
+          <h3>
+            <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 md:px-8 py-6 cursor-pointer" aria-expanded="false">
+              <span class="font-display text-xl md:text-2xl font-semibold text-pearl">Proposez-vous le paiement en plusieurs fois ?</span>
+              <span class="faq-chevron shrink-0 w-9 h-9 rounded-full border border-gold/35 text-gold flex items-center justify-center" aria-hidden="true"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+            </button>
+          </h3>
+          <div class="faq-panel">
+            <p class="px-6 md:px-8 pb-7 text-mist font-light leading-relaxed">Oui. Pour les traitements à partir de 90 000 DA, un paiement fractionné en 3 fois sans frais est disponible. Vous recevez toujours un devis écrit avant le début des soins : le prix annoncé est le prix payé, sans frais caché.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-navy-card/[0.55] border border-pearl/[0.09] rounded-2xl overflow-hidden transition-colors duration-300">
+          <h3>
+            <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 md:px-8 py-6 cursor-pointer" aria-expanded="false">
+              <span class="font-display text-xl md:text-2xl font-semibold text-pearl">L'orthodontie invisible fonctionne-t-elle à tout âge ?</span>
+              <span class="faq-chevron shrink-0 w-9 h-9 rounded-full border border-gold/35 text-gold flex items-center justify-center" aria-hidden="true"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+            </button>
+          </h3>
+          <div class="faq-panel">
+            <p class="px-6 md:px-8 pb-7 text-mist font-light leading-relaxed">Oui — adolescents et adultes. Vos gouttières transparentes sont thermoformées sur mesure à partir d'un scan 3D, et vous visualisez le résultat final avant même de commencer. Le suivi se fait toutes les 6 à 8 semaines, pour un traitement parfaitement discret.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-navy-card/[0.55] border border-pearl/[0.09] rounded-2xl overflow-hidden transition-colors duration-300">
+          <h3>
+            <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 md:px-8 py-6 cursor-pointer" aria-expanded="false">
+              <span class="font-display text-xl md:text-2xl font-semibold text-pearl">Comment fonctionne la garantie 5 ans ?</span>
+              <span class="faq-chevron shrink-0 w-9 h-9 rounded-full border border-gold/35 text-gold flex items-center justify-center" aria-hidden="true"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+            </button>
+          </h3>
+          <div class="faq-panel">
+            <p class="px-6 md:px-8 pb-7 text-mist font-light leading-relaxed">Nos restaurations — implants, couronnes et facettes — sont garanties 5 ans. La garantie inclut les contrôles de suivi réguliers au cabinet, indispensables pour préserver la longévité de votre nouveau sourire.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="reveal text-center text-mist font-light mt-10">
+        Une autre question ? Notre équipe vous répond avec plaisir au
+        <a href="tel:+213555123456" class="text-gold-light font-semibold hover:text-gold transition-colors">+213 555 123 456</a>.
+      </p>
+    </div>
+  </section>
+
+
   <!-- ==================== 9. RESERVATION ==================== -->
   <section id="reservation" class="py-24 md:py-32 relative overflow-hidden bg-navy-light/40 border-t border-pearl/[0.06]">
     <div class="absolute bottom-0 right-0 w-[560px] h-[340px] bg-gold/[0.06] blur-[130px] pointer-events-none" aria-hidden="true"></div>
@@ -859,65 +1249,105 @@
         <div id="booking-card" class="relative bg-[#0b1220]/95 backdrop-blur-xl border border-gold/20 shadow-[0_35px_90px_rgba(0,0,0,0.55)] rounded-[28px] p-7 md:p-11 transition-all duration-500 overflow-hidden">
           <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-gold to-transparent" aria-hidden="true"></div>
 
-          <form id="booking-form" class="space-y-5" novalidate>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div class="floating-group">
-                <input type="text" id="nom-complet" placeholder=" " class="floating-input" required autocomplete="name">
-                <label for="nom-complet" class="floating-label">Nom complet</label>
-              </div>
-              <div class="floating-group">
-                <input type="tel" id="tel-phone" placeholder=" " class="floating-input" required autocomplete="tel">
-                <label for="tel-phone" class="floating-label">Numéro de téléphone</label>
-              </div>
+<form id="booking-form" class="space-y-7" novalidate>
+            <!-- Steps indicator -->
+            <div class="flex items-center gap-3 sm:gap-4" aria-hidden="true">
+              <div class="form-step-dot active" data-dot="1"><span class="dot-num">1</span><span class="dot-label">Coordonnées</span></div>
+              <span class="form-step-line" data-line="1"></span>
+              <div class="form-step-dot" data-dot="2"><span class="dot-num">2</span><span class="dot-label">Traitement &amp; date</span></div>
+              <span class="form-step-line" data-line="2"></span>
+              <div class="form-step-dot" data-dot="3"><span class="dot-num">3</span><span class="dot-label">Confirmation</span></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- STEP 1 : Coordonnées -->
+            <div class="form-step space-y-5" data-step="1">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="floating-group">
+                  <input type="text" id="nom-complet" placeholder=" " class="floating-input" required minlength="2" autocomplete="name">
+                  <label for="nom-complet" class="floating-label">Nom complet</label>
+                </div>
+                <div class="floating-group">
+                  <input type="tel" id="tel-phone" placeholder=" " class="floating-input" required pattern="[0-9\s+\-]{9,}" title="Numéro de téléphone invalide (9 chiffres minimum)" autocomplete="tel">
+                  <label for="tel-phone" class="floating-label">Numéro de téléphone</label>
+                </div>
+              </div>
               <div class="floating-group">
                 <input type="email" id="email-address" placeholder=" " class="floating-input" required autocomplete="email">
                 <label for="email-address" class="floating-label">Adresse e-mail</label>
               </div>
-              <div class="floating-group">
-                <select id="select-service" class="floating-input floating-select" required>
-                  <option value="" disabled selected hidden></option>
-                  <option value="blanchiment">Blanchiment Dentaire</option>
-                  <option value="orthodontie">Orthodontie Moderne</option>
-                  <option value="implants">Implants Dentaires</option>
-                  <option value="facettes">Facettes Dentaires</option>
-                  <option value="gencives">Parodontologie (Gencives)</option>
-                  <option value="pediatrique">Dentisterie Pédiatrique</option>
-                </select>
-                <label for="select-service" class="floating-label">Choisir un service</label>
+              <button type="button" id="to-step-2" class="btn-shine w-full bg-gold hover:bg-gold-light text-navy-dark font-bold py-4 px-8 rounded-full transition-all duration-300 hover:scale-[1.015] hover:shadow-[0_14px_40px_rgba(200,164,93,0.4)] flex items-center justify-center gap-3 cursor-pointer text-[15px]">
+                <span class="relative z-[2]">Continuer</span> <i class="fa-solid fa-arrow-right relative z-[2]" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <!-- STEP 2 : Traitement, date & horaire -->
+            <div class="form-step hidden space-y-5" data-step="2">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="floating-group">
+                  <select id="select-service" class="floating-input floating-select" required>
+                    <option value="" disabled selected hidden></option>
+                    <option value="blanchiment">Blanchiment Dentaire</option>
+                    <option value="orthodontie">Orthodontie Moderne</option>
+                    <option value="implants">Implants Dentaires</option>
+                    <option value="facettes">Facettes Dentaires</option>
+                    <option value="gencives">Parodontologie (Gencives)</option>
+                    <option value="pediatrique">Dentisterie Pédiatrique</option>
+                  </select>
+                  <label for="select-service" class="floating-label">Choisir un service</label>
+                </div>
+                <div class="floating-group">
+                  <input type="date" id="date-rdv" placeholder=" " class="floating-input floating-date" required>
+                  <label for="date-rdv" class="floating-label">Date souhaitée</label>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-sm font-semibold text-pearl/85 mb-1.5 flex items-center gap-2">
+                  <i class="fa-regular fa-clock text-gold" aria-hidden="true"></i> Choisissez votre horaire
+                </p>
+                <p id="slot-hint" class="text-xs text-mist mb-3">Sélectionnez d'abord une date pour voir les créneaux disponibles.</p>
+                <div id="slot-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5" role="radiogroup" aria-label="Créneaux horaires disponibles"></div>
+                <p id="slot-error" class="hidden text-xs text-red-300 mt-3 items-center gap-1.5">
+                  <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> <span>Merci de choisir un horaire pour continuer.</span>
+                </p>
+              </div>
+
+              <div class="flex gap-3 pt-1">
+                <button type="button" id="back-step-1" class="px-6 py-3.5 border border-pearl/20 hover:border-gold/60 text-pearl/85 hover:text-gold-light rounded-full font-semibold text-sm transition-all duration-300 cursor-pointer inline-flex items-center gap-2">
+                  <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Retour
+                </button>
+                <button type="button" id="to-step-3" class="btn-shine flex-1 bg-gold hover:bg-gold-light text-navy-dark font-bold py-4 px-8 rounded-full transition-all duration-300 hover:scale-[1.015] hover:shadow-[0_14px_40px_rgba(200,164,93,0.4)] flex items-center justify-center gap-3 cursor-pointer text-[15px]">
+                  <span class="relative z-[2]">Continuer</span> <i class="fa-solid fa-arrow-right relative z-[2]" aria-hidden="true"></i>
+                </button>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div class="floating-group">
-                <input type="date" id="date-rdv" placeholder=" " class="floating-input floating-date" required>
-                <label for="date-rdv" class="floating-label">Date souhaitée</label>
+            <!-- STEP 3 : Récapitulatif & confirmation -->
+            <div class="form-step hidden space-y-6" data-step="3">
+              <div class="bg-gold/[0.05] border border-gold/20 rounded-2xl p-5 md:p-6">
+                <h4 class="font-display text-[22px] text-gold-light font-semibold mb-5 flex items-center gap-2.5">
+                  <i class="fa-solid fa-clipboard-check text-base" aria-hidden="true"></i> Récapitulatif de votre demande
+                </h4>
+                <dl id="booking-recap" class="grid sm:grid-cols-2 gap-x-8 gap-y-4 text-sm"></dl>
               </div>
+
               <div class="floating-group">
-                <select id="time-rdv" class="floating-input floating-select" required>
-                  <option value="" disabled selected hidden></option>
-                  <option value="matin">Matin · 8h–12h</option>
-                  <option value="midi">Après-midi · 13h–17h</option>
-                  <option value="soir">Soir · 17h–19h</option>
-                </select>
-                <label for="time-rdv" class="floating-label">Moment préféré</label>
+                <textarea id="message-rdv" rows="3" placeholder=" " class="floating-input resize-none"></textarea>
+                <label for="message-rdv" class="floating-label">Message / remarques (optionnel)</label>
               </div>
-            </div>
 
-            <div class="floating-group">
-              <textarea id="message-rdv" rows="4" placeholder=" " class="floating-input resize-none"></textarea>
-              <label for="message-rdv" class="floating-label">Message / remarques (optionnel)</label>
+              <div class="flex gap-3">
+                <button type="button" id="back-step-2" class="px-6 py-3.5 border border-pearl/20 hover:border-gold/60 text-pearl/85 hover:text-gold-light rounded-full font-semibold text-sm transition-all duration-300 cursor-pointer inline-flex items-center gap-2">
+                  <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Retour
+                </button>
+                <button type="submit" class="btn-shine flex-1 bg-gold hover:bg-gold-light text-navy-dark font-bold py-4 px-8 rounded-full transition-all duration-300 hover:scale-[1.015] hover:shadow-[0_14px_40px_rgba(200,164,93,0.4)] flex items-center justify-center gap-3 cursor-pointer text-[15px]">
+                  <span class="relative z-[2]">Confirmer ma demande</span> <i class="fa-solid fa-arrow-right relative z-[2]" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="text-center text-xs text-mist/80 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-lock text-gold/70" aria-hidden="true"></i> Vos données restent strictement confidentielles. Aucun engagement.
+              </p>
             </div>
-
-            <button type="submit" class="btn-shine w-full bg-gold hover:bg-gold-light text-navy-dark font-bold py-4 px-8 rounded-full transition-all duration-300 hover:scale-[1.015] hover:shadow-[0_14px_40px_rgba(200,164,93,0.4)] flex items-center justify-center gap-3 cursor-pointer text-[15px]">
-              <span class="relative z-[2]">Confirmer ma demande</span>
-              <i class="fa-solid fa-arrow-right relative z-[2]" aria-hidden="true"></i>
-            </button>
-            <p class="text-center text-xs text-mist/80 flex items-center justify-center gap-2 pt-1">
-              <i class="fa-solid fa-lock text-gold/70" aria-hidden="true"></i> Vos données restent strictement confidentielles.
-            </p>
           </form>
 
           <!-- Success state -->
@@ -941,7 +1371,7 @@
 
 
   <!-- ==================== 10. FOOTER ==================== -->
-  <footer class="relative border-t border-pearl/[0.06] pt-20 pb-8 overflow-hidden bg-navy-dark">
+  <footer class="relative border-t border-pearl/[0.06] pt-20 pb-28 md:pb-8 overflow-hidden bg-navy-dark">
     <div class="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14">
 
@@ -1045,9 +1475,9 @@
 
 
   <!-- ==================== FLOATING ACTIONS ==================== -->
-  <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-4 items-end pointer-events-none">
+  <div class="fixed bottom-24 md:bottom-6 right-6 z-50 flex flex-col gap-4 items-end pointer-events-none">
     <!-- WhatsApp -->
-    <div class="relative flex items-center group pointer-events-auto">
+    <div class="relative hidden md:flex items-center group pointer-events-auto">
       <a href="https://wa.me/213555123456" target="_blank" rel="noopener noreferrer" class="absolute right-16 bg-navy-card border border-gold/25 text-pearl text-xs md:text-sm font-semibold py-2.5 px-4 rounded-xl shadow-2xl transition-all duration-300 opacity-0 scale-95 origin-right pointer-events-none group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto whitespace-nowrap flex items-center gap-2">
         <i class="fa-regular fa-comment-dots text-gold" aria-hidden="true"></i> Discutez avec nous sur WhatsApp
       </a>
@@ -1061,6 +1491,62 @@
     <button id="scroll-top-btn" aria-label="Retourner en haut" class="w-11 h-11 rounded-full bg-navy-card/90 backdrop-blur border border-gold/30 text-gold flex items-center justify-center shadow-lg hover:bg-gold hover:text-navy-dark transition-all duration-300 opacity-0 scale-90 translate-y-4 cursor-pointer pointer-events-auto">
       <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
     </button>
+  </div>
+
+
+  <!-- ==================== MOBILE STICKY CTA BAR ==================== -->
+  <div class="mobile-cta fixed bottom-0 inset-x-0 z-40 md:hidden bg-navy-dark/95 backdrop-blur-xl border-t border-gold/20 grid grid-cols-3 shadow-[0_-10px_35px_rgba(0,0,0,0.5)]">
+    <a href="tel:+213555123456" class="flex flex-col items-center justify-center gap-1 py-3 text-pearl/85 active:text-gold-light" aria-label="Appeler le cabinet">
+      <i class="fa-solid fa-phone text-gold text-base" aria-hidden="true"></i>
+      <span class="text-[10px] font-bold tracking-[0.14em] uppercase">Appeler</span>
+    </a>
+    <a href="https://wa.me/213555123456" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-1 py-3 border-x border-pearl/[0.07] text-pearl/85" aria-label="WhatsApp">
+      <i class="fa-brands fa-whatsapp text-[#25D366] text-lg" aria-hidden="true"></i>
+      <span class="text-[10px] font-bold tracking-[0.14em] uppercase">WhatsApp</span>
+    </a>
+    <a href="#reservation" class="flex flex-col items-center justify-center gap-1 py-3 bg-gold text-navy-dark" aria-label="Prendre rendez-vous">
+      <i class="fa-regular fa-calendar-check text-base" aria-hidden="true"></i>
+      <span class="text-[10px] font-extrabold tracking-[0.14em] uppercase">RDV</span>
+    </a>
+  </div>
+
+
+  <!-- ==================== DOCTOR MODAL ==================== -->
+  <div id="doctor-modal" class="fixed inset-0 z-[115] items-center justify-center hidden bg-ink/90 backdrop-blur-md p-4" role="dialog" aria-modal="true" aria-labelledby="doctor-name">
+    <div class="bg-navy-card border border-gold/25 rounded-[26px] max-w-3xl w-full shadow-2xl relative transition-all duration-300 scale-95 overflow-hidden max-h-[92vh] overflow-y-auto" id="doctor-modal-content">
+      <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-gold to-transparent z-10" aria-hidden="true"></div>
+      <button id="doctor-close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-navy-dark/70 backdrop-blur border border-pearl/15 hover:border-gold text-pearl/70 hover:text-gold flex items-center justify-center transition-all duration-300 cursor-pointer z-20" aria-label="Fermer le profil">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div class="grid sm:grid-cols-[260px_1fr]">
+        <div class="relative h-72 sm:h-auto sm:min-h-[480px]">
+          <img id="doctor-img" src="" alt="" class="absolute inset-0 w-full h-full object-cover object-top">
+          <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-transparent to-navy-card/30 pointer-events-none" aria-hidden="true"></div>
+        </div>
+        <div class="p-8 md:p-10">
+          <p id="doctor-role" class="text-gold font-semibold uppercase tracking-[0.28em] text-[11px] flex items-center gap-3">
+            <span class="w-8 h-px bg-gold/70" aria-hidden="true"></span><span></span>
+          </p>
+          <h3 class="font-display text-4xl font-semibold text-pearl mt-3 mb-4" id="doctor-name"></h3>
+          <p id="doctor-bio" class="text-mist font-light leading-relaxed text-[15px]"></p>
+          <div id="doctor-chips" class="flex flex-wrap gap-2 mt-6"></div>
+          <ul class="space-y-3 mt-7 text-sm text-pearl/80 font-light">
+            <li class="flex items-center gap-3"><i class="fa-solid fa-graduation-cap text-gold w-5 text-center" aria-hidden="true"></i><span id="doctor-creds"></span></li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-language text-gold w-5 text-center" aria-hidden="true"></i><span id="doctor-langs"></span></li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-award text-gold w-5 text-center" aria-hidden="true"></i><span id="doctor-exp"></span></li>
+          </ul>
+          <p id="doctor-quote" class="font-display italic text-xl text-gold-light leading-relaxed mt-7"></p>
+          <div class="flex flex-col sm:flex-row gap-3.5 mt-9">
+            <button id="doctor-book" class="btn-shine flex-1 text-center py-3.5 bg-gold hover:bg-gold-light text-navy-dark font-bold rounded-full transition-all duration-300 shadow-lg shadow-gold/15 hover:shadow-gold/30 cursor-pointer">
+              <span class="relative z-[2]">Prendre RDV avec ce médecin</span>
+            </button>
+            <button id="doctor-close-btn" class="px-8 py-3.5 border border-pearl/20 hover:border-gold/60 text-pearl hover:text-gold-light rounded-full transition-all cursor-pointer font-semibold">
+              Fermer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
 
