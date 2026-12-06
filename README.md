@@ -11,7 +11,7 @@ Site vitrine premium d'un cabinet dentaire de prestige à Alger — design « de
 - **Section « Expérience »** avec photo du cabinet et engagements (technologie suisse, zéro douleur, garantie 5 ans).
 - **Quiz « Diagnostic Sourire »** — 3 questions (objectif, priorité, délai) qui recommandent le traitement adapté, avec tarif/durée et pré-remplissage direct du formulaire.
 - **Parcours patient** en 4 étapes, de la consultation offerte à la garantie 5 ans.
-- **Galerie avant/après interactive** — curseur déplaçable à la souris, au tactile et au clavier (flèches).
+- **Galerie avant/après interactive** — comparaisons sur de vraies photos cliniques de blanchiment, couronnes et orthodontie, avec curseur souris/tactile/clavier et crédits/licences visibles.
 - **Équipe médicale** en portraits éditoriaux, avec **fiches médecins détaillées** en fenêtre modale (biographie, spécialités, langues, expérience) et réservation associée.
 - **Section Tarifs transparente** — grille de prix cliquable (ouvre le détail du soin), paiement 3× sans frais, badges de certification.
 - **Témoignages** en carrousel (flèches, points, swipe, lecture auto en pause au survol).
@@ -41,5 +41,13 @@ python3 -m http.server 8000 --bind 0.0.0.0
 index.html      # page complète (sections, thème Tailwind, modale)
 styles.css      # design system : préchargeur, grain, reveals, formulaire, slider avant/après…
 script.js       # menu mobile, particules, compteurs, carrousel, modale, formulaire…
-assets/         # photos locales (portraits, intérieur du cabinet, sourire)
+assets/         # portraits, cabinet et photos cliniques avant/après
 ```
+
+## Crédits des photos avant/après
+
+Les cas illustrés dans la galerie sont des exemples de sources tierces, pas des patients de PureSmile. Les crédits et licences sont aussi affichés sous chaque cas sur le site.
+
+- **Blanchiment** — MD ASHRAFUL ALOM, [Vecteezy](https://www.vecteezy.com/photo/52842462-before-and-after-teeth-whitening-close-up-stained-vs-white-teeth-comparison), licence gratuite avec attribution. Le recadrage avant/après est réalisé en CSS; une vignette locale sert de secours si l'image distante ne charge pas.
+- **Couronnes** — Ignissia, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Poze_dinti_zirconiu_inaite_dupa.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les fichiers locaux sont des recadrages de la rangée de face.
+- **Orthodontie** — Jeffrey Dorfman, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Before_and_After_Photos_following_Orthodontic_Treatment_-_Teeth_Braces.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Les fichiers locaux sont des recadrages des deux vues avant/après.
