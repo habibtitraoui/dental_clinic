@@ -1,0 +1,20 @@
+{
+  "name": "tutorial",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/manrope": "^5.3.1",
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "@playwright/test": "^1.65.2",
+    "@sparticuz/chromium": "^158.0.0",
+    "@tailwindcss/browser": "^4.3.5"
+  }
+}
