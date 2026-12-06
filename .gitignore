@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Raw screen-recording sources (intermediates — regenerate with the record-*.mjs scripts)
+recording/videos/
+
+# OS / editor noise
+.DS_Store
+*.log
