@@ -1,0 +1,7 @@
+# Python (i18n tooling)
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
