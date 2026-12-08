@@ -1,5 +1,8 @@
 // ============================================================
 // PureSmile — Interactions (premium edition)
+// Static copy: annotated in index.html (data-i18n). Dynamic copy:
+// the data objects below store i18n keys, resolved with t() when rendered.
+// Dictionaries live in i18n/languages/*.json
 // ============================================================
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -29,13 +32,16 @@ function setMobileMenuOpen(isOpen) {
   menuIcon.classList.toggle('fa-bars', !isOpen);
   menuIcon.classList.toggle('fa-xmark', isOpen);
   menuBtn.setAttribute('aria-expanded', String(isOpen));
-  menuBtn.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Menu principal');
+  menuBtn.setAttribute('aria-label', isOpen ? t('js.menu.close') : t('aria-label-menu-principal'));
 }
 
 menuBtn.addEventListener('click', (e) => {
   e.stopPropagation();
   setMobileMenuOpen(mobileMenu.classList.contains('hidden'));
 });
+
+// the language switcher lives inside the mobile menu: close it after a switch
+mobileMenu.addEventListener('i18n:close-menu', () => setMobileMenuOpen(false));
 
 document.addEventListener('click', (e) => {
   if (!mobileMenu.classList.contains('hidden') && !menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
@@ -396,87 +402,87 @@ if (scrollTopBtn) {
 /* ---------- Services data & modal ---------- */
 const servicesData = {
   blanchiment: {
-    title: "Blanchiment Dentaire Signature",
-    subtitle: "Un éclat irrésistible en toute sécurité",
-    price: "dès 30 000 DA",
-    duration: "1 séance · 60 minutes",
-    description: "Notre clinique utilise les technologies d'éclaircissement dentaire les plus avancées du marché, combinant l'application d'un gel d'éclaircissement breveté et une activation douce par lumière LED de haute intensité. Ce procédé permet de gagner plusieurs teintes de blanc en une seule séance de 60 minutes.",
+    title: "svc.blanchiment.title",
+    subtitle: "svc.blanchiment.subtitle",
+    price: "svc.blanchiment.price",
+    duration: "svc.blanchiment.duration",
+    description: "svc.blanchiment.description",
     features: [
-      "Traitement rapide en 1 heure au fauteuil",
-      "Résultats visibles immédiatement",
-      "Gel protecteur appliqué sur la gencive (sans sensibilité)",
-      "Teinte finale ultra-naturelle harmonisée",
-      "Kit de maintenance personnalisé offert pour la maison"
+      "svc.blanchiment.feature.1",
+      "svc.blanchiment.feature.2",
+      "svc.blanchiment.feature.3",
+      "svc.blanchiment.feature.4",
+      "svc.blanchiment.feature.5"
     ]
   },
   orthodontie: {
-    title: "Orthodontie Moderne & Invisible",
-    subtitle: "Alignez votre sourire en toute discrétion",
-    price: "dès 180 000 DA",
-    duration: "Suivi toutes les 6 à 8 semaines",
-    description: "Dites adieu aux bagues métalliques traditionnelles. Grâce aux aligneurs transparents amovibles thermoformés sur mesure, nous corrigeons l'alignement de vos dents de manière quasiment invisible. Idéal pour les adultes et adolescents en quête de confort et de discrétion absolue.",
+    title: "svc.orthodontie.title",
+    subtitle: "svc.orthodontie.subtitle",
+    price: "svc.orthodontie.price",
+    duration: "svc.orthodontie.duration",
+    description: "svc.orthodontie.description",
     features: [
-      "Gouttières translucides amovibles pour manger librement",
-      "Planification 3D complète visualisable avant le début",
-      "Rendez-vous de suivi espacés toutes les 6 à 8 semaines",
-      "Hygiène dentaire préservée au quotidien",
-      "Résultats stables garantis avec fils de contention discrets"
+      "svc.orthodontie.feature.1",
+      "svc.orthodontie.feature.2",
+      "svc.orthodontie.feature.3",
+      "svc.orthodontie.feature.4",
+      "svc.orthodontie.feature.5"
     ]
   },
   implants: {
-    title: "Implants Dentaires Premium",
-    subtitle: "La solution définitive de restauration",
-    price: "dès 120 000 DA / implant",
-    duration: "Chirurgie guidée · Garantie 5 ans",
-    description: "Remplacez une ou plusieurs dents manquantes avec des implants en titane biocompatible haut de gamme. Intégrés parfaitement à votre mâchoire, ils servent de racines artificielles robustes pour des couronnes en céramique de haute facture, recréant l'aspect et la force de vos dents naturelles.",
+    title: "svc.implants.title",
+    subtitle: "svc.implants.subtitle",
+    price: "svc.implants.price",
+    duration: "svc.implants.duration",
+    description: "svc.implants.description",
     features: [
-      "Matériaux biocompatibles d'origine suisse",
-      "Chirurgie assistée par ordinateur de haute précision",
-      "Taux de réussite clinique supérieur à 98%",
-      "Mastication confortable et élocution parfaitement naturelle",
-      "Prévention de la perte osseuse de la mâchoire"
+      "svc.implants.feature.1",
+      "svc.implants.feature.2",
+      "svc.implants.feature.3",
+      "svc.implants.feature.4",
+      "svc.implants.feature.5"
     ]
   },
   facettes: {
-    title: "Facettes Dentaires en Céramique",
-    subtitle: "Le secret des sourires parfaits",
-    price: "dès 45 000 DA / dent",
-    duration: "2 séances · Empreinte 3D",
-    description: "Les facettes sont de fines pellicules de céramique pure collées sur la face externe de vos dents. Elles corrigent instantanément les défauts de structure, d'alignement léger, de coloration résistante, de forme ou les espaces entre les dents (diastèmes), pour un rendu spectaculaire.",
+    title: "svc.facettes.title",
+    subtitle: "svc.facettes.subtitle",
+    price: "svc.facettes.price",
+    duration: "svc.facettes.duration",
+    description: "svc.facettes.description",
     features: [
-      "Céramiques IPS e.max® hautement esthétiques",
-      "Prise d'empreinte numérique 3D ultra-précise (sans pâte)",
-      "Résistance exceptionnelle aux taches de café et thé",
-      "Préservation maximale de la structure dentaire saine",
-      "Sourire sur mesure adapté à la morphologie de votre visage"
+      "svc.facettes.feature.1",
+      "svc.facettes.feature.2",
+      "svc.facettes.feature.3",
+      "svc.facettes.feature.4",
+      "svc.facettes.feature.5"
     ]
   },
   gencives: {
-    title: "Parodontologie & Soins des Gencives",
-    subtitle: "Protégez les fondations de votre sourire",
-    price: "dès 15 000 DA",
-    duration: "Laser médical indolore",
-    description: "Des gencives saines sont essentielles pour la pérennité de vos dents. Nous diagnostiquons et traitons les affections gingivales (gingivites, parodontites) grâce à des techniques modernes de surfaçage radiculaire aux ultra-sons et protocoles de désinfection laser indolores.",
+    title: "svc.gencives.title",
+    subtitle: "svc.gencives.subtitle",
+    price: "svc.gencives.price",
+    duration: "svc.gencives.duration",
+    description: "svc.gencives.description",
     features: [
-      "Bilan parodontal complet avec radiographie numérique",
-      "Nettoyage en profondeur sous-gingival indolore",
-      "Utilisation du laser médical pour éliminer les bactéries",
-      "Stabilisation efficace du déchaussement des dents",
-      "Protocole de maintenance personnalisé pour prévenir les récidives"
+      "svc.gencives.feature.1",
+      "svc.gencives.feature.2",
+      "svc.gencives.feature.3",
+      "svc.gencives.feature.4",
+      "svc.gencives.feature.5"
     ]
   },
   pediatrique: {
-    title: "Soins Dentaires Pédiatriques",
-    subtitle: "Accompagner les enfants avec douceur",
-    price: "dès 8 000 DA",
-    duration: "Dès 3 ans · Sans douleur",
-    description: "Nous croyons que les premières visites chez le dentiste déterminent la relation future avec la santé bucco-dentaire. Notre espace est chaleureusement pensé pour apaiser les enfants. Notre équipe emploie une approche pédagogique, rassurante et ludique pour chaque soin.",
+    title: "svc.pediatrique.title",
+    subtitle: "svc.pediatrique.subtitle",
+    price: "svc.pediatrique.price",
+    duration: "svc.pediatrique.duration",
+    description: "svc.pediatrique.description",
     features: [
-      "Approche psychologique douce sans douleur",
-      "Sensibilisation ludique au brossage des dents",
-      "Scellement des sillons protecteurs contre les caries",
-      "Suivi précoce de la croissance des mâchoires (orthodontie préventive)",
-      "Certificat de courage et cadeau offerts en fin de séance"
+      "svc.pediatrique.feature.1",
+      "svc.pediatrique.feature.2",
+      "svc.pediatrique.feature.3",
+      "svc.pediatrique.feature.4",
+      "svc.pediatrique.feature.5"
     ]
   }
 };
@@ -501,17 +507,17 @@ function openServiceModal(key) {
   selectedServiceKey = key;
   lastFocusedElement = document.activeElement;
 
-  modalSubtitle.innerText = data.subtitle;
-  modalTitle.innerText = data.title;
-  modalDescription.innerText = data.description;
-  if (modalPrice) modalPrice.innerText = data.price;
-  if (modalDuration) modalDuration.innerText = data.duration;
+  modalSubtitle.textContent = t(data.subtitle);
+  modalTitle.textContent = t(data.title);
+  modalDescription.textContent = t(data.description);
+  if (modalPrice) modalPrice.textContent = t(data.price);
+  if (modalDuration) modalDuration.textContent = t(data.duration);
 
   modalFeatures.innerHTML = '';
   data.features.forEach(feat => {
     const li = document.createElement('li');
     li.className = 'flex items-start gap-3';
-    li.innerHTML = `<span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-gold/12 border border-gold/35 flex items-center justify-center"><i class="fa-solid fa-check text-gold text-[10px]" aria-hidden="true"></i></span><span>${feat}</span>`;
+    li.innerHTML = `<span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-gold/12 border border-gold/35 flex items-center justify-center"><i class="fa-solid fa-check text-gold text-[10px]" aria-hidden="true"></i></span><span>${t(feat)}</span>`;
     modalFeatures.appendChild(li);
   });
 
@@ -576,9 +582,11 @@ const slotGrid = document.getElementById('slot-grid');
 const slotHint = document.getElementById('slot-hint');
 const slotError = document.getElementById('slot-error');
 const recapEl = document.getElementById('booking-recap');
+let lastBookingFirstName = '';
+let lastBookingRef = '';
 const selectElements = document.querySelectorAll('.floating-select');
 
-const SLOT_HINT_DEFAULT = "Sélectionnez d'abord une date pour voir les créneaux disponibles.";
+const SLOT_HINT_DEFAULT = () => t('js.slot.hintDefault');
 let currentFormStep = 1;
 let chosenSlot = null; // { dateStr, time }
 
@@ -679,9 +687,8 @@ function generateSlots(dateStr) {
 }
 
 function formatDateFr(dateStr) {
-  const d = new Date(dateStr + 'T12:00:00');
-  const s = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  return s.charAt(0).toUpperCase() + s.slice(1);
+  // locale-aware (fr-FR / en-GB / ar-DZ) — see i18n/i18n.js
+  return I18n.date(dateStr, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 function renderSlots() {
@@ -692,21 +699,23 @@ function renderSlots() {
 
   const dateStr = dateInput ? dateInput.value : '';
   if (!dateStr) {
-    if (slotHint) { slotHint.textContent = SLOT_HINT_DEFAULT; slotHint.className = 'text-xs text-mist mb-3'; }
+    if (slotHint) { slotHint.textContent = SLOT_HINT_DEFAULT(); slotHint.className = 'text-xs text-mist mb-3'; }
     return;
   }
 
   const result = generateSlots(dateStr);
   if (result.closed) {
     if (slotHint) {
-      slotHint.textContent = 'Le cabinet est fermé le dimanche — merci de choisir un autre jour.';
+      slotHint.textContent = t('js.slot.closedSunday');
       slotHint.className = 'text-xs text-red-300 mb-3';
     }
     return;
   }
 
   if (slotHint) {
-    slotHint.textContent = `Créneaux du ${formatDateFr(dateStr)} · ${result.startHour}h – ${result.endHour}h`;
+    slotHint.textContent = t('js.slot.range', {
+      date: formatDateFr(dateStr), start: result.startHour, end: result.endHour
+    });
     slotHint.className = 'text-xs text-mist mb-3';
   }
 
@@ -717,7 +726,9 @@ function renderSlots() {
     btn.textContent = slot.time;
     btn.setAttribute('role', 'radio');
     btn.setAttribute('aria-checked', 'false');
-    btn.setAttribute('aria-label', slot.taken ? `${slot.time}, indisponible` : `Choisir ${slot.time}`);
+    btn.setAttribute('aria-label', slot.taken
+      ? t('js.slot.unavailable', { time: slot.time })
+      : t('js.slot.choose', { time: slot.time }));
     if (slot.taken) {
       btn.disabled = true;
     } else {
@@ -764,13 +775,13 @@ function buildRecap() {
     : '—';
 
   const rows = [
-    { label: 'Nom complet', value: name ? name.value.trim() : '' },
-    { label: 'Téléphone', value: phone ? phone.value.trim() : '' },
-    { label: 'E-mail', value: email ? email.value.trim() : '' },
-    { label: 'Service', value: serviceLabel },
-    { label: 'Date', value: dateInput && dateInput.value ? formatDateFr(dateInput.value) : '—' },
-    { label: 'Horaire', value: chosenSlot ? chosenSlot.time : '—' },
-    { label: 'Message', value: message ? message.value.trim() : '', wide: true }
+    { label: t('js.recap.name'), value: name ? name.value.trim() : '' },
+    { label: t('js.recap.phone'), value: phone ? phone.value.trim() : '' },
+    { label: t('js.recap.email'), value: email ? email.value.trim() : '' },
+    { label: t('js.recap.service'), value: serviceLabel },
+    { label: t('js.recap.date'), value: dateInput && dateInput.value ? formatDateFr(dateInput.value) : '—' },
+    { label: t('js.recap.time'), value: chosenSlot ? chosenSlot.time : '—' },
+    { label: t('js.recap.message'), value: message ? message.value.trim() : '', wide: true }
   ];
 
   rows.forEach(row => {
@@ -842,12 +853,11 @@ if (form) {
       ? nameInput.value.trim().split(/\s+/)[0]
       : '';
     const successTitle = document.getElementById('booking-success-title');
-    if (successTitle && firstName) successTitle.innerText = `Merci, ${firstName} !`;
+    lastBookingFirstName = firstName;
+    renderSuccessTitle();
 
-    const refEl = document.getElementById('booking-ref');
-    if (refEl) {
-      refEl.innerText = `PS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    }
+    lastBookingRef = `PS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    renderBookingRef();
 
     bookingCard.style.opacity = '0';
     bookingCard.style.transform = 'translateY(15px)';
@@ -872,8 +882,10 @@ if (resetBookingBtn) {
       selectElements.forEach(select => select.classList.remove('has-value'));
       if (dateInput) dateInput.classList.remove('has-value');
       chosenSlot = null;
+      lastBookingFirstName = '';
+      lastBookingRef = '';
       if (slotGrid) slotGrid.innerHTML = '';
-      if (slotHint) { slotHint.textContent = SLOT_HINT_DEFAULT; slotHint.className = 'text-xs text-mist mb-3'; }
+      if (slotHint) { slotHint.textContent = SLOT_HINT_DEFAULT(); slotHint.className = 'text-xs text-mist mb-3'; }
       bookingSuccess.classList.add('hidden');
       bookingSuccess.classList.remove('flex');
       form.classList.remove('hidden');
@@ -888,44 +900,44 @@ if (resetBookingBtn) {
 const quizSteps = [
   {
     key: 'goal',
-    question: 'Quel est votre objectif principal ?',
+    question: "quiz.goal.question",
     options: [
-      { icon: 'fa-solid fa-sparkles', label: 'Des dents plus blanches', sub: 'Un éclat immédiat, zéro douleur', service: 'blanchiment' },
-      { icon: 'fa-solid fa-teeth', label: 'Aligner mon sourire', sub: 'En toute discrétion', service: 'orthodontie' },
-      { icon: 'fa-solid fa-tooth', label: 'Remplacer une dent manquante', sub: 'Une solution durable premium', service: 'implants' },
-      { icon: 'fa-solid fa-face-smile', label: 'Corriger forme & teinte', sub: "L'harmonie parfaite du sourire", service: 'facettes' },
-      { icon: 'fa-solid fa-hand-holding-medical', label: 'Soigner mes gencives', sub: 'La santé avant tout', service: 'gencives' },
-      { icon: 'fa-solid fa-child', label: 'Pour mon enfant', sub: 'Une approche douce et ludique', service: 'pediatrique' }
+      { icon: 'fa-solid fa-sparkles', label: "quiz.goal.opt1.label", sub: "quiz.goal.opt1.sub", service: 'blanchiment' },
+      { icon: 'fa-solid fa-teeth', label: "quiz.goal.opt2.label", sub: "quiz.goal.opt2.sub", service: 'orthodontie' },
+      { icon: 'fa-solid fa-tooth', label: "quiz.goal.opt3.label", sub: "quiz.goal.opt3.sub", service: 'implants' },
+      { icon: 'fa-solid fa-face-smile', label: "quiz.goal.opt4.label", sub: "quiz.goal.opt4.sub", service: 'facettes' },
+      { icon: 'fa-solid fa-hand-holding-medical', label: "quiz.goal.opt5.label", sub: "quiz.goal.opt5.sub", service: 'gencives' },
+      { icon: 'fa-solid fa-child', label: "quiz.goal.opt6.label", sub: "quiz.goal.opt6.sub", service: 'pediatrique' }
     ]
   },
   {
     key: 'priority',
-    question: 'Quelle est votre priorité ?',
+    question: "quiz.priority.question",
     options: [
-      { icon: 'fa-solid fa-bolt', label: 'Un résultat rapide', sub: 'Un protocole en une ou deux séances', note: 'Nous privilégierons un protocole rapide, en une ou deux séances.' },
-      { icon: 'fa-solid fa-eye-slash', label: 'La discrétion totale', sub: 'Invisible au quotidien', note: 'Votre traitement restera totalement invisible au quotidien.' },
-      { icon: 'fa-solid fa-shield-heart', label: 'La durabilité maximale', sub: 'Des matériaux garantis 5 ans', note: 'Nous vous proposerons les matériaux les plus durables, garantis 5 ans.' },
-      { icon: 'fa-solid fa-wallet', label: 'Un budget maîtrisé', sub: 'Devis transparent, 3x sans frais', note: 'Devis écrit transparent et paiement fractionné en 3 fois sans frais.' }
+      { icon: 'fa-solid fa-bolt', label: "quiz.priority.opt1.label", sub: "quiz.priority.opt1.sub", note: "quiz.priority.opt1.note" },
+      { icon: 'fa-solid fa-eye-slash', label: "quiz.priority.opt2.label", sub: "quiz.priority.opt2.sub", note: "quiz.priority.opt2.note" },
+      { icon: 'fa-solid fa-shield-heart', label: "quiz.priority.opt3.label", sub: "quiz.priority.opt3.sub", note: "quiz.priority.opt3.note" },
+      { icon: 'fa-solid fa-wallet', label: "quiz.priority.opt4.label", sub: "quiz.priority.opt4.sub", note: "quiz.priority.opt4.note" }
     ]
   },
   {
     key: 'when',
-    question: 'Quand souhaitez-vous commencer ?',
+    question: "quiz.when.question",
     options: [
-      { icon: 'fa-solid fa-calendar-check', label: 'Dès que possible', sub: 'Créneaux prioritaires sous 48h', note: 'Créneaux prioritaires sous 48h selon les disponibilités.' },
-      { icon: 'fa-regular fa-calendar', label: 'Ce mois-ci', sub: 'À votre rythme', note: 'Nous calerons votre première visite à votre rythme.' },
-      { icon: 'fa-solid fa-compass', label: 'Je me renseigne', sub: 'Sans aucun engagement', note: 'Commencez par une consultation offerte, sans aucun engagement.' }
+      { icon: 'fa-solid fa-calendar-check', label: "quiz.when.opt1.label", sub: "quiz.when.opt1.sub", note: "quiz.when.opt1.note" },
+      { icon: 'fa-regular fa-calendar', label: "quiz.when.opt2.label", sub: "quiz.when.opt2.sub", note: "quiz.when.opt2.note" },
+      { icon: 'fa-solid fa-compass', label: "quiz.when.opt3.label", sub: "quiz.when.opt3.sub", note: "quiz.when.opt3.note" }
     ]
   }
 ];
 
 const quizResultCopy = {
-  blanchiment: "Notre Blanchiment Signature LED illumine votre sourire de plusieurs teintes en une seule séance de 60 minutes — sans sensibilité, avec un gel protecteur breveté.",
-  orthodontie: "Nos gouttières invisibles amovibles, thermoformées sur mesure après un scan 3D, alignent vos dents en toute discrétion — avec une simulation du résultat avant de commencer.",
-  implants: "Nos implants en titane suisse biocompatible, posés en chirurgie guidée par ordinateur, restaurent fonction et esthétique pour une solution définitive, garantie 5 ans.",
-  facettes: "Nos facettes en céramique pure E.max®, réalisées à partir d'une empreinte 3D numérique, corrigent forme et teinte pour un sourire d'une harmonie parfaite.",
-  gencives: "Notre parodontologie au laser médical traite et prévient les maladies gingivales en douceur, pour des fondations saines et durables.",
-  pediatrique: "Notre approche pédiatrique douce et ludique initie les plus jeunes à la santé bucco-dentaire — sans peur, sans douleur, avec le sourire."
+  blanchiment: "quiz.result.blanchiment",
+  orthodontie: "quiz.result.orthodontie",
+  implants: "quiz.result.implants",
+  facettes: "quiz.result.facettes",
+  gencives: "quiz.result.gencives",
+  pediatrique: "quiz.result.pediatrique"
 };
 
 (function initQuiz() {
@@ -944,10 +956,10 @@ const quizResultCopy = {
 
   function renderStep() {
     const step = quizSteps[stepIndex];
-    labelEl.textContent = `Étape ${stepIndex + 1} sur ${quizSteps.length}`;
+    labelEl.textContent = t('js.quiz.step', { current: stepIndex + 1, total: quizSteps.length });
     progressEl.style.width = `${((stepIndex + 1) / quizSteps.length) * 100}%`;
     if (progressbarEl) progressbarEl.setAttribute('aria-valuenow', String(stepIndex + 1));
-    questionEl.textContent = step.question;
+    questionEl.textContent = t(step.question);
     backBtn.classList.toggle('hidden', stepIndex === 0);
 
     optionsEl.innerHTML = '';
@@ -955,11 +967,11 @@ const quizResultCopy = {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'quiz-option';
-      btn.setAttribute('aria-label', opt.label);
+      btn.setAttribute('aria-label', t(opt.label));
       btn.innerHTML = `<span class="quiz-icon" aria-hidden="true"><i class="${opt.icon}"></i></span>
         <span>
-          <span class="block font-semibold text-pearl text-[15px]">${opt.label}</span>
-          <span class="block text-sm text-mist font-light mt-0.5">${opt.sub || ''}</span>
+          <span class="block font-semibold text-pearl text-[15px]">${t(opt.label)}</span>
+          <span class="block text-sm text-mist font-light mt-0.5">${opt.sub ? t(opt.sub) : ''}</span>
         </span>`;
       btn.addEventListener('click', () => {
         optionsEl.querySelectorAll('.quiz-option.selected').forEach(b => b.classList.remove('selected'));
@@ -986,14 +998,14 @@ const quizResultCopy = {
     bodyEl.classList.add('hidden');
     resultEl.classList.remove('hidden');
 
-    document.getElementById('quiz-result-title').textContent = data.title;
-    document.getElementById('quiz-result-desc').textContent = quizResultCopy[serviceKey] || data.description;
-    document.getElementById('quiz-result-price').textContent = data.price;
-    document.getElementById('quiz-result-duration').textContent = data.duration;
+    document.getElementById('quiz-result-title').textContent = t(data.title);
+    document.getElementById('quiz-result-desc').textContent = t(quizResultCopy[serviceKey] || data.description);
+    document.getElementById('quiz-result-price').textContent = t(data.price);
+    document.getElementById('quiz-result-duration').textContent = t(data.duration);
 
     const notes = [];
-    if (answers.priority && answers.priority.note) notes.push(answers.priority.note);
-    if (answers.when && answers.when.note) notes.push(answers.when.note);
+    if (answers.priority && answers.priority.note) notes.push(t(answers.priority.note));
+    if (answers.when && answers.when.note) notes.push(t(answers.when.note));
     document.getElementById('quiz-result-note').textContent = notes.join(' ');
 
     document.getElementById('quiz-book').onclick = () => bookService(serviceKey);
@@ -1006,6 +1018,9 @@ const quizResultCopy = {
   backBtn.addEventListener('click', () => {
     if (stepIndex > 0) { stepIndex--; renderStep(); }
   });
+
+  // let the i18n layer re-render the result card in the new language
+  window.refreshQuizResult = showResult;
 
   document.getElementById('quiz-restart').addEventListener('click', () => {
     stepIndex = 0;
@@ -1050,42 +1065,42 @@ const quizResultCopy = {
 /* ---------- Doctor profiles modal ---------- */
 const doctorsData = {
   leila: {
-    name: 'Dr Leila Mansouri',
-    role: 'Dentisterie Esthétique & Facettes',
+    name: "doc.leila.name",
+    role: "doc.leila.role",
     img: 'assets/doctor-leila.jpg',
-    alt: 'Portrait du Dr Leila Mansouri',
-    bio: "Fondatrice de PureSmile, le Dr Mansouri est spécialisée en dentisterie esthétique du sourire. Formée à Paris aux techniques de smile design les plus avancées, elle conçoit chaque sourire comme une œuvre sur mesure, en harmonie parfaite avec le visage de ses patients.",
-    chips: ['Blanchiment Signature', 'Facettes E.max®', 'Smile Design 3D'],
-    creds: 'CES de Dentisterie Esthétique — Paris',
-    langs: 'Français · Arabe · Anglais',
-    exp: "14 ans d'expérience · 2 000+ sourires sublimés",
-    quote: "« Chaque sourire que nous restaurons est une œuvre d'art unique. »",
+    alt: "doc.leila.alt",
+    bio: "doc.leila.bio",
+    chips: ["doc.leila.chip.1", "doc.leila.chip.2", "doc.leila.chip.3"],
+    creds: "doc.leila.creds",
+    langs: "doc.leila.langs",
+    exp: "doc.leila.exp",
+    quote: "doc.leila.quote",
     serviceKey: 'facettes'
   },
   karim: {
-    name: 'Dr Karim Bouras',
-    role: 'Orthodontie Invisible',
+    name: "doc.karim.name",
+    role: "doc.karim.role",
     img: 'assets/doctor-karim.jpg',
-    alt: 'Portrait du Dr Karim Bouras',
-    bio: "Orthodontiste passionné, le Dr Bouras est certifié Invisalign® Provider. Il traite adolescents et adultes avec des gouttières invisibles sur mesure, planifiées en 3D pour un alignement parfait — en toute discrétion.",
-    chips: ['Orthodontie Invisible', 'Invisalign® Provider', 'Simulation 3D'],
-    creds: 'Spécialisation en Orthodontie — Alger & Paris',
-    langs: 'Français · Arabe · Anglais',
-    exp: "11 ans d'expérience · Adolescents & adultes",
-    quote: "« Révéler l'éclat de votre personnalité, en toute confiance. »",
+    alt: "doc.karim.alt",
+    bio: "doc.karim.bio",
+    chips: ["doc.karim.chip.1", "doc.karim.chip.2", "doc.karim.chip.3"],
+    creds: "doc.karim.creds",
+    langs: "doc.karim.langs",
+    exp: "doc.karim.exp",
+    quote: "doc.karim.quote",
     serviceKey: 'orthodontie'
   },
   sara: {
-    name: 'Dr Sara Amrani',
-    role: 'Implantologie & Chirurgie',
+    name: "doc.sara.name",
+    role: "doc.sara.role",
     img: 'assets/doctor-sara.jpg',
-    alt: 'Portrait du Dr Sara Amrani',
-    bio: "Implantologue formée à Genève, le Dr Amrani réalise des chirurgies guidées par ordinateur d'une précision millimétrique. Elle restaure les sourires les plus complexes avec des implants suisses premium, garantis 5 ans.",
-    chips: ['Implants Premium', 'Chirurgie Guidée 3D', 'Réhabilitation Complète'],
-    creds: 'Formation en Implantologie — Genève',
-    langs: 'Français · Arabe · Anglais',
-    exp: "9 ans d'expérience · 1 500+ implants posés",
-    quote: "« Redonner vie à vos expressions et à votre confort. »",
+    alt: "doc.sara.alt",
+    bio: "doc.sara.bio",
+    chips: ["doc.sara.chip.1", "doc.sara.chip.2", "doc.sara.chip.3"],
+    creds: "doc.sara.creds",
+    langs: "doc.sara.langs",
+    exp: "doc.sara.exp",
+    quote: "doc.sara.quote",
     serviceKey: 'implants'
   }
 };
@@ -1103,23 +1118,23 @@ function openDoctorModal(key) {
 
   const img = document.getElementById('doctor-img');
   img.src = doc.img;
-  img.alt = doc.alt;
+  img.alt = t(doc.alt);
 
   const roleEl = document.querySelector('#doctor-role span:last-child');
-  if (roleEl) roleEl.textContent = doc.role;
-  document.getElementById('doctor-name').textContent = doc.name;
-  document.getElementById('doctor-bio').textContent = doc.bio;
-  document.getElementById('doctor-creds').textContent = doc.creds;
-  document.getElementById('doctor-langs').textContent = doc.langs;
-  document.getElementById('doctor-exp').textContent = doc.exp;
-  document.getElementById('doctor-quote').textContent = doc.quote;
+  if (roleEl) roleEl.textContent = t(doc.role);
+  document.getElementById('doctor-name').textContent = t(doc.name);
+  document.getElementById('doctor-bio').textContent = t(doc.bio);
+  document.getElementById('doctor-creds').textContent = t(doc.creds);
+  document.getElementById('doctor-langs').textContent = t(doc.langs);
+  document.getElementById('doctor-exp').textContent = t(doc.exp);
+  document.getElementById('doctor-quote').textContent = t(doc.quote);
 
   const chipsEl = document.getElementById('doctor-chips');
   chipsEl.innerHTML = '';
   doc.chips.forEach(chip => {
     const span = document.createElement('span');
     span.className = 'text-[11px] font-semibold tracking-wide px-3 py-1.5 rounded-full bg-gold/10 border border-gold/25 text-gold-light';
-    span.textContent = chip;
+    span.textContent = t(chip);
     chipsEl.appendChild(span);
   });
 
@@ -1164,6 +1179,52 @@ if (doctorModal) {
     if (key) setTimeout(() => bookService(key), 220);
   });
 }
+
+/* ---------- i18n : keep dynamic UI in sync with the active language ---------- */
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+function renderSuccessTitle() {
+  const successTitle = document.getElementById('booking-success-title');
+  if (!successTitle || !lastBookingFirstName) return;
+  // The first name is data, never translated: it is wrapped in a skip node.
+  successTitle.innerHTML = t('js.success.title', {
+    name: `<span data-i18n-skip="booking-first-name">${escapeHtml(lastBookingFirstName)}</span>`
+  });
+}
+
+function renderBookingRef() {
+  const refEl = document.getElementById('booking-ref');
+  if (refEl && lastBookingRef) refEl.textContent = lastBookingRef;
+}
+
+I18n.onChange(() => {
+  setMobileMenuOpen(false);   // the mobile switcher closes the menu
+  renderSuccessTitle();
+  renderBookingRef();
+  // Re-render whatever is currently on screen so no stale copy is left.
+  if (modal && !modal.classList.contains('hidden') && selectedServiceKey) {
+    openServiceModal(selectedServiceKey);
+  }
+  if (doctorModal && !doctorModal.classList.contains('hidden') && currentDoctor) {
+    const key = Object.keys(doctorsData).find(k => doctorsData[k] === currentDoctor);
+    if (key) openDoctorModal(key);
+  }
+  const quizResult = document.getElementById('quiz-result');
+  if (quizResult && !quizResult.classList.contains('hidden')
+      && typeof window.refreshQuizResult === 'function') {
+    window.refreshQuizResult();
+  }
+  if (dateInput && dateInput.value) renderSlots();
+  if (currentFormStep === 3) buildRecap();
+  // Slot hint when no date is chosen yet
+  if (slotHint && dateInput && !dateInput.value) {
+    slotHint.textContent = SLOT_HINT_DEFAULT();
+  }
+});
 
 /* ---------- Dynamic footer year ---------- */
 const yearEl = document.getElementById('year');

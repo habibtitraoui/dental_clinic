@@ -1,0 +1,192 @@
+/* ============================================================
+   PureSmile — language switcher, Arabic typography & RTL support
+   Loaded after styles.css. Everything is scoped to keep the
+   French/English experience pixel-identical.
+   ============================================================ */
+
+/* ------------------------------------------------ language switcher */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--gold-rgb), 0.25);
+  background: rgba(5, 7, 13, 0.45);
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(246, 241, 231, 0.62);
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.lang-btn-label { display: none; }
+
+.lang-btn:hover,
+.lang-btn:focus-visible {
+  color: var(--gold-light);
+  background: rgba(var(--gold-rgb), 0.12);
+}
+
+.lang-btn.is-active {
+  background: var(--gold);
+  color: var(--navy-dark);
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+/* Arabic label needs its own typeface + no letter-spacing */
+.lang-btn[lang="ar"] .lang-btn-short {
+  font-family: "Noto Kufi Arabic", "Tajawal", "Manrope", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.lang-switcher--stacked {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
+}
+
+.lang-switcher--stacked .lang-btn {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 11px;
+}
+
+.lang-switcher--stacked .lang-btn-label {
+  display: inline;
+  margin-inline-start: 6px;
+  letter-spacing: 0.06em;
+}
+
+/* ------------------------------------------------ Arabic typography */
+html[lang="ar"] {
+  --font-arabic: "Noto Kufi Arabic", "Tajawal", "Cairo", "Manrope", sans-serif;
+}
+
+html[lang="ar"] body,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea,
+html[lang="ar"] button {
+  font-family: var(--font-arabic);
+}
+
+/* The editorial serif has no Arabic coverage: use a geometric sans
+   with generous line-height so headings stay elegant and legible. */
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] h5,
+html[lang="ar"] h6,
+html[lang="ar"] .font-display {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.28;
+}
+
+html[lang="ar"] .italic,
+html[lang="ar"] em {
+  font-style: normal;   /* italics are not used in Arabic typography */
+}
+
+html[lang="ar"] .tracking-\[0\.35em\],
+html[lang="ar"] .tracking-\[0\.3em\],
+html[lang="ar"] .tracking-\[0\.25em\],
+html[lang="ar"] .tracking-\[0\.2em\],
+html[lang="ar"] .tracking-\[0\.4em\],
+html[lang="ar"] .tracking-\[0\.42em\],
+html[lang="ar"] .tracking-\[0\.45em\],
+html[lang="ar"] .tracking-\[0\.12em\],
+html[lang="ar"] .tracking-\[0\.14em\],
+html[lang="ar"] .tracking-\[0\.18em\],
+html[lang="ar"] .tracking-\[0\.22em\],
+html[lang="ar"] .tracking-\[0\.28em\],
+html[lang="ar"] .tracking-wide,
+html[lang="ar"] .tracking-wider {
+  letter-spacing: 0 !important;
+}
+
+html[lang="ar"] p,
+html[lang="ar"] li,
+html[lang="ar"] dd,
+html[lang="ar"] label {
+  line-height: 1.85;
+}
+
+/* Decorative Latin watermarks read as noise in an RTL layout */
+html[lang="ar"] .watermark {
+  opacity: 0.32;
+}
+
+/* ------------------------------------------------ RTL adjustments */
+html[dir="rtl"] .ml-1\.5 { margin-left: 0; margin-inline-start: 0.375rem; }
+html[dir="rtl"] .ml-2 { margin-left: 0; margin-inline-start: 0.5rem; }
+html[dir="rtl"] .ml-6 { margin-left: 0; margin-inline-start: 1.5rem; }
+html[dir="rtl"] .mr-2 { margin-right: 0; margin-inline-end: 0.5rem; }
+html[dir="rtl"] .text-left { text-align: right; }
+html[dir="rtl"] .text-right { text-align: left; }
+
+/* Keep Latin brand wordmarks and phone numbers LTR inside RTL copy */
+html[dir="rtl"] .font-display.text-3xl,
+html[dir="rtl"] [dir="ltr"] {
+  direction: ltr;
+}
+
+/* Chevrons / arrows in controls should point the RTL way */
+html[dir="rtl"] .fa-arrow-right::before { content: "\f060"; }   /* arrows-left */
+html[dir="rtl"] .fa-arrow-left::before { content: "\f061"; }    /* arrows-right */
+
+/* Before/after slider: positions are inline styles (left %) set by JS and
+   stay correct in RTL — only the header labels swap corners via logical
+   spacing already provided by Tailwind's inset utilities. */
+
+/* Fixed action stack mirrors to the left edge in RTL */
+html[dir="rtl"] body > div.fixed.bottom-24,
+html[dir="rtl"] body > div.fixed.md\:bottom-6 {
+  right: auto;
+  left: 1.5rem;
+  align-items: flex-start;
+}
+
+/* Tooltip inside the WhatsApp stack must open to the right in RTL */
+html[dir="rtl"] .group > a.absolute.right-16 {
+  right: auto;
+  left: 4rem;
+  transform-origin: left center;
+}
+
+/* Inputs: text fields must align with the writing direction */
+html[lang="ar"] .floating-input { text-align: right; }
+html[lang="ar"] input[type="tel"],
+html[lang="ar"] input[type="email"],
+html[lang="ar"] input[type="date"] {
+  direction: ltr;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-btn { transition: none; }
+}
